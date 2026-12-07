@@ -1,6 +1,5 @@
 import click
 
-from cli.backup import backup_group
 from cli.install import install_cmd
 from cli.manage import manage_group
 from cli.setup import setup_group
@@ -20,6 +19,5 @@ cli.add_command(install_cmd)
 cli.add_command(manage_group)
 cli.add_command(stow_group)
 cli.add_command(setup_group)
-cli.add_command(backup_group)
 
 __all__ = ["cli"]

@@ -2,7 +2,7 @@
 
 Personal Arch Linux + Hyprland dotfiles (Gruvbox Dark), managed with GNU Stow
 and a small Python CLI (`main.py`) covering package installation, dotfile
-symlinking, system setup steps, and restic/rclone backups.
+symlinking, and system setup steps.
 
 ## Fresh install
 

@@ -21,38 +21,3 @@ FSTAB_DEFAULT_OPTIONS_FALLBACK = "defaults,nofail"
 
 # Fish shell color theme, expected at ~/.config/fish/themes/<name>.theme
 FISH_THEME_NAME = "Gruvbox Dark"
-
-
-# ---- backup (restic + rclone) -------------------------------------------
-
-# Name of the rclone remote to use as the restic backend (`rclone config`
-# must have this set up already — restic itself never talks to Dropbox
-# directly, it hands off to rclone via the rclone: backend).
-RCLONE_REMOTE = "dropbox"
-
-# Path *within* that remote where the restic repo lives.
-RCLONE_REPO_PATH = "dotmanager-backup"
-
-# Where the backup target list and exclude file live.
-BACKUP_TARGETS_FILE = "backup_targets.json"
-BACKUP_EXCLUDE_FILE = "backup_excludes.txt"
-
-# Default restore staging directory, used when `backup restore` is run
-# without --target. restic recreates each backed-up path's full original
-# path underneath this, so nothing gets overwritten in place unless you
-# explicitly pass --target / (or another existing path) yourself.
-RESTORE_STAGING_DIR = "~/restic-restore"
-
-BW_RESTIC_ITEM_NAME = "dotmanager-restic-repo"
-BW_RCLONE_CONFIG_ITEM_NAME = "dotmanager-rclone-conf"
-RCLONE_CONFIG_PATH = "~/.config/rclone/rclone.conf"
-
-BACKUP_COLLAPSE_DIRS_FILE = "backup_collapse_dirs.txt"
-
-# A tiny, purely-local, throwaway restic repo used ONLY by `backup preview`
-# to run restic's exclude-pattern matching (--dry-run) offline. It never
-# holds a real snapshot (dry-run never writes anything) and never talks to
-# Dropbox, so `preview` needs no internet, no bw unlock, no rclone remote -
-# it's local-only, matching what `preview` is actually meant to answer
-# ("what would exclusion leave behind", not "what's changed vs. Dropbox").
-PREVIEW_SCRATCH_REPO = "~/.cache/dotmanager/preview-scratch-repo"
