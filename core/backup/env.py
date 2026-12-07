@@ -1,4 +1,6 @@
-import sys
+"""Shared backup environment, formatting, dry-run, and tree-printing helpers."""
+
+import json
 from pathlib import Path
 
 from config import (
@@ -8,78 +10,108 @@ from config import (
     RCLONE_REMOTE,
     RCLONE_REPO_PATH,
 )
-from core import backup_store, shell
+from core import shell
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-
 EXCLUDE_FILE_PATH = PROJECT_ROOT / BACKUP_EXCLUDE_FILE
 COLLAPSE_DIRS_PATH = PROJECT_ROOT / BACKUP_COLLAPSE_DIRS_FILE
-
 ALWAYS_COLLAPSE = {".git"}
 
-if not EXCLUDE_FILE_PATH.exists():
-    raise FileNotFoundError(
-        f"backup_excludes.txt not found at {EXCLUDE_FILE_PATH}\n"
-        f"This file is required - it controls what actually leaves your machine, "
-        f"so a missing file is treated as a hard error rather than 'no excludes'. "
-        f"It's fine for it to be empty, it just has to exist:\n"
-        f"  touch {EXCLUDE_FILE_PATH}"
-    )
 
-def _bw_unlocked() -> bool:
-    result = shell.run_capture(["bw", "status"], check=False)
-    return '"status":"unlocked"' in result.stdout
+def exclude_file() -> Path:
+    """Return the required restic exclude file path, validating lazily at runtime."""
+    if not EXCLUDE_FILE_PATH.exists():
+        raise FileNotFoundError(
+            f"backup_excludes.txt not found at {EXCLUDE_FILE_PATH}\n"
+            "This file is required - it controls what actually leaves your machine, "
+            "so a missing file is treated as a hard error rather than 'no excludes'.\n"
+            f"  touch {EXCLUDE_FILE_PATH}"
+        )
+    return EXCLUDE_FILE_PATH
 
 
-def _repo() -> str:
-    # restic's native rclone backend: restic drives rclone itself, so there's
-    # no separate "sync" step — `backup run` IS the sync.
+def repo_url() -> str:
+    """Return the restic rclone backend URL."""
     return f"rclone:{RCLONE_REMOTE}:{RCLONE_REPO_PATH}"
 
 
-def _env() -> dict:
+def restic_env() -> dict[str, str]:
+    """Environment dict configuring restic's rclone repository and Bitwarden password lookup."""
     return {
-        "RESTIC_REPOSITORY": _repo(),
-        # `bw` is a standalone terminal tool (email + master password + 2FA,
-        # all typed directly into the shell) - it does NOT need the browser
-        # extension. This is what makes the whole chain work from a bare
-        # fresh-install TTY: nothing here requires a browser to exist.
+        "RESTIC_REPOSITORY": repo_url(),
         "RESTIC_PASSWORD_COMMAND": f'bw get password "{BW_RESTIC_ITEM_NAME}"',
     }
 
 
-def _supports_skip_if_unchanged() -> bool:
-    # --skip-if-unchanged was added in restic 0.17.0. Older versions reject
-    # the flag outright ("unknown flag"), so detect support rather than
-    # assuming it - this keeps `run()` working on whatever restic version
-    # happens to be installed.
+def supports_skip_if_unchanged() -> bool:
+    """Detect whether the installed restic binary supports `--skip-if-unchanged` (>= 0.17.0)."""
     result = shell.run_capture(["restic", "backup", "--help"], check=False)
     return "--skip-if-unchanged" in result.stdout
 
 
-def _human_size(n: int) -> str:
-    """Rough du -h equivalent for a raw byte count."""
+def human_size(n: int) -> str:
+    """Format a byte count using binary units (rough `du -h` equivalent)."""
     size = float(n)
-    for unit in ["B", "K", "M", "G", "T"]:
-        if size < 1024 or unit == "T":
-            return f"{size:.1f}{unit}" if unit != "B" else f"{int(size)}{unit}"
+    for unit in ("B", "K", "M", "G"):
+        if size < 1024:
+            return f"{int(size)}{unit}" if unit == "B" else f"{size:.1f}{unit}"
         size /= 1024
     return f"{size:.1f}T"
 
 
-def _resolve_targets(names: list[str]) -> list[dict]:
-    all_targets = backup_store.load()
-    if not all_targets:
-        return []
-    if names == ["all"]:
-        return all_targets
-    by_name = {t["name"]: t for t in all_targets}
-    resolved = []
-    for name in names:
-        if name not in by_name:
-            print(
-                f"Warning: no backup target named '{name}', skipping", file=sys.stderr
-            )
+def load_collapse_dirs() -> set[str]:
+    """Load directory names that `backup du` should show as a collapsed total."""
+    if not COLLAPSE_DIRS_PATH.exists():
+        return set(ALWAYS_COLLAPSE)
+    names = {
+        line.strip()
+        for line in COLLAPSE_DIRS_PATH.read_text().splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    }
+    return names | ALWAYS_COLLAPSE
+
+
+def dry_run_events(
+    resolved: Path, scan_paths: list[str] | None, env: dict[str, str]
+) -> list[dict]:
+    """Run `restic backup --dry-run --json --verbose=2` and return file `verbose_status` events."""
+    targets_arg = scan_paths if scan_paths else ["."]
+    result = shell.run_capture(
+        [
+            "restic",
+            "backup",
+            *targets_arg,
+            "--dry-run",
+            "--json",
+            "--verbose=2",
+            "--exclude-file",
+            str(exclude_file()),
+        ],
+        check=False,
+        env=env,
+        cwd=str(resolved),
+    )
+
+    events = []
+    for line in result.stdout.splitlines():
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
             continue
-        resolved.append(by_name[name])
-    return resolved
+        if msg.get("message_type") != "verbose_status":
+            continue
+        item = msg.get("item", "")
+        if not item or item.endswith("/"):
+            continue
+        events.append(msg)
+    return events
+
+
+def print_size_tree(node: dict, level: int = 0) -> None:
+    """Print a `{"size": int, "children": dict}` tree sorted biggest-first."""
+    items = sorted(node["children"].items(), key=lambda kv: kv[1]["size"], reverse=True)
+    for name, child in items:
+        print(f"  {'  ' * level}{human_size(child['size']):<8} {name}")
+        print_size_tree(child, level + 1)
+    if level == 0 and items:
+        print()
