@@ -22,6 +22,7 @@ from core.theme_appliers._nwg_look import apply_live
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 THEMES_DIR = REPO_ROOT / "themes"
+DEFAULT_THEME = "gruvbox-dark"
 
 # Where GTK themes get installed (see setup gtk_theme); used only to sanity
 # check a profile's gtk_theme actually exists before applying it.
@@ -70,7 +71,7 @@ def _validate_gtk_theme_installed(profile: dict) -> None:
     )
 
 
-def set_theme(name: str) -> None:
+def set_theme(name: str = DEFAULT_THEME) -> None:
     profile = THEMES.get(name)
     if profile is None:
         raise ValueError(

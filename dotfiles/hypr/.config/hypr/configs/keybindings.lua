@@ -18,7 +18,6 @@ hl.bind(SUPER .. "+A", hl.dsp.exec_cmd(vars.FILE_MANAGER .. " " .. vars.STORAGE_
 hl.bind(SUPER .. "+B", hl.dsp.exec_cmd(vars.BROWSER))
 hl.bind(SUPER .. "+SPACE", hl.dsp.exec_cmd(vars.LAUNCHER))
 hl.bind(SUPER_SHIFT .. "+Q", hl.dsp.exec_cmd(vars.LOGOUT))
-hl.bind(SUPER_SHIFT .. "+T", hl.dsp.exec_cmd(vars.THEME_SWITCHER))
 hl.bind(SUPER_CTRL .. "+W", hl.dsp.exec_cmd(vars.RELOAD_WAYBAR))
 hl.bind("Print", hl.dsp.exec_cmd(vars.SCREENSHOT))
 hl.bind(SUPER .. "+P", hl.dsp.exec_cmd(vars.SCREENSHOT))
@@ -65,10 +64,10 @@ hl.bind(SUPER_SHIFT .. "+J", hl.dsp.window.move({ direction = "d" }))
 -- Move and follow active window to a workspace with SUPER + SHIFT + [0-9]
 -- Move active window without follow to a workspace with SUPER + CTRL + [0-9]
 for i = 1, 10 do
-  local key = i % 10   -- 10 maps to key 0
-  hl.bind(SUPER .. "+" .. key, hl.dsp.focus({ workspace = i }))
-  hl.bind(SUPER_SHIFT .. "+" .. key, hl.dsp.window.move({ workspace = i, follow = true }))
-  hl.bind(SUPER_CTRL .. "+" .. key, hl.dsp.window.move({ workspace = i, follow = false }))
+	local key = i % 10 -- 10 maps to key 0
+	hl.bind(SUPER .. "+" .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(SUPER_SHIFT .. "+" .. key, hl.dsp.window.move({ workspace = i, follow = true }))
+	hl.bind(SUPER_CTRL .. "+" .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 hl.bind(SUPER_SHIFT .. "+COMMA", hl.dsp.window.move({ workspace = "-1", follow = true }))
@@ -79,37 +78,61 @@ hl.bind(SUPER .. "+S", hl.dsp.workspace.toggle_special("magic"))
 hl.bind(SUPER .. "+SHIFT+S", hl.dsp.window.move({ workspace = "special:magic", follow = true }))
 
 -- Cursor zoom
-hl.bind(SUPER .. "+mouse_down", function() utils.zoom(-0.1) end)
-hl.bind(SUPER .. "+mouse_up", function() utils.zoom(0.1) end)
+hl.bind(SUPER .. "+mouse_down", function()
+	utils.zoom(-0.1)
+end)
+hl.bind(SUPER .. "+mouse_up", function()
+	utils.zoom(0.1)
+end)
 
-hl.bind(SUPER .. "+EQUAL", function() utils.zoom(0.1) end, { repeating = true })
-hl.bind(SUPER .. "+MINUS", function() utils.zoom(-0.1) end, { repeating = true })
-hl.bind(SUPER .. "+KP_ADD", function() utils.zoom(0.1) end, { repeating = true })
-hl.bind(SUPER .. "+KP_SUBTRACT", function() utils.zoom(-0.1) end, { repeating = true })
+hl.bind(SUPER .. "+EQUAL", function()
+	utils.zoom(0.1)
+end, { repeating = true })
+hl.bind(SUPER .. "+MINUS", function()
+	utils.zoom(-0.1)
+end, { repeating = true })
+hl.bind(SUPER .. "+KP_ADD", function()
+	utils.zoom(0.1)
+end, { repeating = true })
+hl.bind(SUPER .. "+KP_SUBTRACT", function()
+	utils.zoom(-0.1)
+end, { repeating = true })
 
 -- Scratchpads/Special workspaces
-hl.bind(SUPER_ALT .. "+P", hl.dsp.exec_cmd(utils.scratchpad_cmd({
-  identifier = "Whatsapp",
-  scratch = "Whatsapp",
-  exec = vars.SCRATCHPAD_BROWSER .. " --app=https://web.whatsapp.com"
-})))
+hl.bind(
+	SUPER_ALT .. "+P",
+	hl.dsp.exec_cmd(utils.scratchpad_cmd({
+		identifier = "Whatsapp",
+		scratch = "Whatsapp",
+		exec = vars.SCRATCHPAD_BROWSER .. " --app=https://web.whatsapp.com",
+	}))
+)
 
-hl.bind(SUPER_ALT .. "+SPACE", hl.dsp.exec_cmd(utils.scratchpad_cmd({
-  identifier = "com.github.th-ch.youtube-music",
-  scratch = "Music",
-  exec = "youtube-music"
-})))
+hl.bind(
+	SUPER_ALT .. "+SPACE",
+	hl.dsp.exec_cmd(utils.scratchpad_cmd({
+		identifier = "com.github.th-ch.youtube-music",
+		scratch = "Music",
+		exec = "youtube-music",
+	}))
+)
 
-hl.bind(SUPER .. "+E", hl.dsp.exec_cmd(utils.scratchpad_cmd({
-  identifier = "yazi",
-  scratch = "Yazi",
-  exec = "kitty --class yazi -e yazi"
-})))
+hl.bind(
+	SUPER .. "+E",
+	hl.dsp.exec_cmd(utils.scratchpad_cmd({
+		identifier = "yazi",
+		scratch = "Yazi",
+		exec = "kitty --class yazi -e yazi",
+	}))
+)
 
-hl.bind(SUPER .. "+V", hl.dsp.exec_cmd(
-  "kitty --class clipse -o font_size=14 -e clipse",
-  { float = true, size = { "(monitor_w*0.5)", "(monitor_h*0.5)" } }
-))
+hl.bind(
+	SUPER .. "+V",
+	hl.dsp.exec_cmd(
+		"kitty --class clipse -o font_size=14 -e clipse",
+		{ float = true, size = { "(monitor_w*0.5)", "(monitor_h*0.5)" } }
+	)
+)
 
 hl.bind(SUPER .. "+PERIOD", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(SUPER .. "+COMMA", hl.dsp.focus({ workspace = "e-1" }))

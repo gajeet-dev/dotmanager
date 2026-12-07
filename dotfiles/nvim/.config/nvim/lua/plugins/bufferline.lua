@@ -25,16 +25,16 @@ return {
     },
     highlights = {
       indicator_selected = {
-        fg = "#cba6f7", -- catppuccin mocha mauve
+        fg = "#d79921", -- gruvbox accent yellow
       },
       separator = {
-        fg = "#45475a", -- mocha surface1 — subtle divider between inactive tabs
+        fg = "#504945", -- gruvbox dark2 — subtle divider between inactive tabs
       },
       separator_selected = {
-        fg = "#cba6f7", -- mauve — divider next to the active tab matches the underline
+        fg = "#d79921", -- gruvbox accent yellow — matches the underline
       },
       separator_visible = {
-        fg = "#45475a",
+        fg = "#504945",
       },
     },
   },

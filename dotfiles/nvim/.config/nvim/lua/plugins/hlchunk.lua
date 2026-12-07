@@ -1,5 +1,4 @@
 -- ~/.config/nvim/lua/plugins/hlchunk.lua
-local colors = require("catppuccin.palettes").get_palette("mocha")
 
 local exclude_ft = {
 	dashboard = true,
@@ -23,60 +22,63 @@ return {
 			"BufReadPre",
 			"BufNewFile",
 		},
-		opts = {
-			chunk = {
-				enable = true,
-				priority = 15,
-				use_treesitter = true,
-				straight = false,
-				error_sign = true,
-				textobject = "ic",
-				max_file_size = 1024 * 1024,
-				delay = 0,
-				duration = 0,
-				chars = {
-					horizontal_line = "─",
-					vertical_line = "│",
-					left_top = "╭",
-					left_bottom = "╰",
-					right_arrow = "─",
+		opts = function()
+			local palette = require("gruvbox").palette
+			return {
+				chunk = {
+					enable = true,
+					priority = 15,
+					use_treesitter = true,
+					straight = false,
+					error_sign = true,
+					textobject = "ic",
+					max_file_size = 1024 * 1024,
+					delay = 0,
+					duration = 0,
+					chars = {
+						horizontal_line = "─",
+						vertical_line = "│",
+						left_top = "╭",
+						left_bottom = "╰",
+						right_arrow = "─",
+					},
+					style = {
+						{ fg = palette.neutral_yellow },
+						{ fg = palette.bright_red },
+					},
+					exclude_filetypes = exclude_ft,
 				},
-				style = {
-					{ fg = "#9584CC" }, -- Nocturne structural purple
-					{ fg = colors.red },
-				},
-				exclude_filetypes = exclude_ft,
-			},
 
-			indent = {
-				enable = true,
-				priority = 10,
-				use_treesitter = false,
-				ahead_lines = 8,
-				delay = 0,
-				chars = {
-					"┊",
+				indent = {
+					enable = true,
+					priority = 10,
+					use_treesitter = false,
+					ahead_lines = 8,
+					delay = 0,
+					chars = {
+						"┊",
+					},
+					style = {
+						{ fg = palette.dark2 },
+					},
+					exclude_filetypes = exclude_ft,
 				},
-				style = {
-					{ fg = colors.surface1 },
-				},
-				exclude_filetypes = exclude_ft,
-			},
 
-			line_num = {
-				enable = true,
-				priority = 8,
-				use_treesitter = true,
-				style = {
-					fg = colors.subtext1,
-					bold = true,
+				line_num = {
+					enable = true,
+					priority = 8,
+					use_treesitter = true,
+					style = {
+						fg = palette.light2,
+						bold = true,
+					},
+					exclude_filetypes = exclude_ft,
 				},
-				exclude_filetypes = exclude_ft,
-			},
 
-			blank = {
-				enable = false,
-			},
-		},
+				blank = {
+					enable = false,
+				},
+			}
+		end,
 	},
 }

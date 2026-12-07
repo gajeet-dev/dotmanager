@@ -32,33 +32,27 @@ uv run python3 main.py stow stow all
 # 4. One-time system setup -- run before the first `theme set` (see why below)
 uv run python3 main.py setup gtk_theme       # installs themes/*/gtk/*.zip to /usr/share/themes
 uv run python3 main.py setup cursor_theme    # installs the bundled cursor theme system-wide
-uv run python3 main.py setup papirus_folders # installs papirus-folders + the catppuccin colored
-                                       # folder icons (needed by the catppuccin theme's
-                                       # icon accent -- its baked snapshot in
-                                       # themes/catppuccin-macchiato-mauve/icons/ symlinks to
-                                       # files this step provides, not stock Papirus)
-uv run python3 main.py setup yazi_theme      # installs the bundled yazi flavors to
+uv run python3 main.py setup papirus_folders # installs papirus-folders CLI + colored folder icons
+uv run python3 main.py setup yazi_theme      # installs the bundled yazi flavor to
                                        # ~/.config/yazi/flavors/
 
-# 5. Apply a theme (see `themes/` for the current list)
+# 5. Apply the default theme (`gruvbox-dark`)
 uv run python3 main.py theme list
-uv run python3 main.py theme set catppuccin-macchiato-mauve
+uv run python3 main.py theme set
 ```
 
 Step 4 installs files `theme set` expects to already be on disk --
 `theme set` itself only *selects* among them, it doesn't install anything.
 Skipping step 4 either fails outright (`setup gtk_theme`: `theme set`
-validates the GTK theme directory exists first) or partially breaks (skip
-`setup papirus_folders` and catppuccin's icon accent extracts, but its
-symlinks dangle since the files they point to were never installed).
+validates the GTK theme directory exists first) or leaves the yazi flavor
+missing (`setup yazi_theme`).
 
-### Optional: passwordless theme switching from a keybind
+### Optional: passwordless theme applying
 
 `theme set`'s icon accent step needs `sudo` (extracting a baked icon
 snapshot + rebuilding the icon cache). That's fine from an interactive
-terminal -- sudo just prompts -- but breaks with nothing attached to prompt,
-e.g. a Hyprland keybind calling the rofi theme switcher. To allow that
-specific case:
+terminal -- sudo just prompts -- but breaks with nothing attached to prompt.
+To allow passwordless execution for that specific case:
 
 ```sh
 sudo install -m 0440 assets/sudoers/dotmanager-theme /etc/sudoers.d/dotmanager-theme
@@ -66,13 +60,13 @@ sudo visudo -c   # verify it parses before trusting it
 ```
 
 See that file for exactly what it grants (scoped to this repo's own baked
-icon archives and the two Papirus icon caches -- nothing a user who already
+icon archives and the Papirus-Dark icon cache -- nothing a user who already
 owns this repo's files couldn't already do).
 
 ## Everyday use
 
 ```sh
-uv run python3 main.py theme set <name>      # switch theme live, no logout needed
+uv run python3 main.py theme set [name]      # apply theme live (defaults to gruvbox-dark)
 uv run python3 main.py stow restow <pkg>     # re-link a package after editing dotfiles/<pkg>/
 uv run python3 main.py manage add <pkg>      # add a package to packages.json (name | name/aur | name/flatpak)
 ```
@@ -101,7 +95,7 @@ uv run python3 main.py manage add <pkg>      # add a package to packages.json (n
   static reference material, installed once and picked by name at switch
   time, not regenerated), `sudoers/`.
 - `scripts/` -- one-off maintenance tools, not part of the `main.py` CLI:
-  `bake_icon_accents.py` (produces each theme's `icons/` snapshot,
-  consumed by `setup papirus_folders` + `core/theme_appliers/icon_theme.py`)
-  and `build_qt_theme.py` (produces each theme's `qt/` output). Both only
-  need rerunning if something about these three themes' assets changes.
+  `bake_icon_accents.py` (produces the theme's `icons/` snapshot,
+  consumed by `core/theme_appliers/icon_theme.py`)
+  and `build_qt_theme.py` (produces the theme's `qt/` output). Both only
+  need rerunning if something about `gruvbox-dark`'s assets changes.

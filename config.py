@@ -20,7 +20,7 @@ FSTAB_DEFAULT_OPTIONS = {
 FSTAB_DEFAULT_OPTIONS_FALLBACK = "defaults,nofail"
 
 # Fish shell color theme, expected at ~/.config/fish/themes/<name>.theme
-FISH_THEME_NAME = "Catppuccin Mocha"
+FISH_THEME_NAME = "Gruvbox Dark"
 
 
 # ---- backup (restic + rclone) -------------------------------------------

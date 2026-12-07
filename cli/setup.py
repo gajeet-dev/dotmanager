@@ -40,7 +40,7 @@ def fstab() -> None:
 
 @setup_group.command(
     name="fish",
-    help="Set fish as default shell and apply Catppuccin Mocha theme",
+    help="Set fish as default shell and apply Gruvbox Dark theme",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def fish() -> None:
@@ -91,7 +91,7 @@ def cursor_theme_alias() -> None:
 
 @setup_group.command(
     name="papirus_folders",
-    help="Install the papirus-folders CLI + Catppuccin colored folder icons (no AUR rebuild)",
+    help="Install the papirus-folders CLI + colored folder icons (no AUR rebuild)",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def papirus_folders() -> None:

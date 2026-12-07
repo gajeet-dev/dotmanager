@@ -35,4 +35,4 @@ def setup() -> None:
     print("Refreshing the icon cache...")
     shell.run(["sudo", "gtk-update-icon-cache", "-f", "/usr/share/icons/Papirus"])
 
-    print("Installed papirus-folders. Try: papirus-folders -C cat-macchiato-mauve --theme Papirus-Dark")
+    print("Installed papirus-folders. Try: papirus-folders -C orange --theme Papirus-Dark")

@@ -12,12 +12,11 @@ symlink alias to folder-video.svg for most colors, and papirus-folders'
 change_color() skips anything that's already a symlink, so "videos" never
 gets repointed).
 
-Covers the fixed set of themes dotmanager actually uses (gruvbox-dark,
-catppuccin-macchiato-mauve, catppuccin-latte) -- COMBOS below isn't meant
-to grow. Rerun this only if one of these needs re-baking (e.g. after a
-papirus-icon-theme update, or a fix to the baking logic itself). Needs
-sudo -- one password prompt covers the whole run via sudo's credential
-cache.
+Covers the single theme dotmanager uses (gruvbox-dark) -- COMBOS below
+isn't meant to grow. Rerun this only if its baked snapshot needs
+re-baking (e.g. after a papirus-icon-theme update, or a fix to the
+baking logic itself). Needs sudo -- one password prompt covers the whole
+run via sudo's credential cache.
 
 Skips any combo whose output .tar already exists -- baking is the whole
 point of avoiding papirus-folders' slow live run, so re-running this
@@ -35,8 +34,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # icon_accent / icon_theme values used across themes/*/theme.toml.
 COMBOS = [
     ("orange", "Papirus-Dark", "gruvbox-dark"),
-    ("cat-macchiato-mauve", "Papirus-Dark", "catppuccin-macchiato-mauve"),
-    ("cat-latte-mauve", "Papirus-Light", "catppuccin-latte"),
 ]
 
 PLACES_GLOB_DIRS = ["/usr/share/icons/Papirus", "/usr/share/icons/Papirus-Dark", "/usr/share/icons/Papirus-Light"]

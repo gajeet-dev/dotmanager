@@ -16,10 +16,10 @@ def theme_group() -> None:
 
 @theme_group.command(
     name="set",
-    help="Set and live-apply a theme across all its supported apps",
+    help=f"Set and live-apply a theme across all its supported apps (default: {theme_manager.DEFAULT_THEME})",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
-@click.argument("name")
+@click.argument("name", default=theme_manager.DEFAULT_THEME)
 def set_theme(name: str) -> None:
     try:
         theme_manager.set_theme(name)
