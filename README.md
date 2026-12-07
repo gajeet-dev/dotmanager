@@ -1,7 +1,7 @@
 # dotmanager
 
 Personal Arch Linux + Hyprland dotfiles (Gruvbox Dark), managed with GNU Stow
-and a small Python CLI (`main.py`) covering package installation, dotfile
+and a Python CLI (`dotmanager`), covering package installation, dotfile
 symlinking, and system setup steps.
 
 ## Fresh install
@@ -14,34 +14,34 @@ AUR packages.
 git clone <this-repo> ~/Projects/dotmanager
 cd ~/Projects/dotmanager
 
-# 1. Python deps (stdlib + click; `uv sync` sets up the .venv).
-uv sync
+# 1. Install the `dotmanager` CLI globally (editable, reads repo files in-place)
+uv tool install -e .
 
 # 2. Packages (pacman + AUR + Flatpak, from packages.json)
-uv run python3 main.py install all          # or `essentials` for a faster subset
+dotmanager install all                     # or `essentials` for a faster subset
 
 # 3. Symlink every dotfiles/* package into $HOME
-uv run python3 main.py stow stow all
+dotmanager stow stow all
 # Log out and back in (or restart Hyprland) once after this -- Hyprland only
 # exports environment.lua's env vars (QT_QPA_PLATFORMTHEME, XCURSOR_THEME,
 # ...) at compositor startup, so anything stowed after it was already
 # running won't take effect until the next start.
 
 # 4. One-time system & theming setup
-uv run python3 main.py setup gtk_theme      # installs Gruvbox-Dark GTK theme to /usr/share/themes
-uv run python3 main.py setup cursor_theme   # installs Bibata-Rainbow-Modern cursor theme
-uv run python3 main.py setup icon_theme     # installs orange folder symlinks into Papirus-Dark
-uv run python3 main.py setup nwg_look       # applies GTK/icon/cursor gsettings + exports configs
-uv run python3 main.py setup qt_theme       # configures kdeglobals + hyprqt6engine for Gruvbox Dark
-uv run python3 main.py setup claude_theme   # installs Gruvbox Dark theme for Claude Code CLI
-uv run python3 main.py setup fish           # sets fish as default shell + applies Gruvbox Dark
+dotmanager setup gtk_theme                 # installs Gruvbox-Dark GTK theme to /usr/share/themes
+dotmanager setup cursor_theme              # installs Bibata-Rainbow-Modern cursor theme
+dotmanager setup icon_theme                # installs orange folder symlinks into Papirus-Dark
+dotmanager setup nwg_look                  # applies GTK/icon/cursor gsettings + exports configs
+dotmanager setup qt_theme                  # configures kdeglobals + hyprqt6engine for Gruvbox Dark
+dotmanager setup claude_theme              # installs Gruvbox Dark theme for Claude Code CLI
+dotmanager setup fish                      # sets fish as default shell + applies Gruvbox Dark
 ```
 
 ## Everyday use
 
 ```sh
-uv run python3 main.py stow restow <pkg>     # re-link a package after editing dotfiles/<pkg>/
-uv run python3 main.py manage add <pkg>      # add a package to packages.json (name | name/aur | name/flatpak)
+dotmanager stow restow <pkg>               # re-link a package after editing dotfiles/<pkg>/
+dotmanager manage add <pkg>                # add a package to packages.json (name | name/aur | name/flatpak)
 ```
 
 ## Layout

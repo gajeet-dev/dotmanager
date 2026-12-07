@@ -1,9 +1,22 @@
 [project]
-name = "stow-dotfiles"
+name = "dotmanager"
 version = "0.1.0"
-description = "Add your description here"
+description = "Unified dotfile & system manager"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "click>=8.5.0",
 ]
+
+[project.scripts]
+dotmanager = "cli:cli"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["config", "main"]
+
+[tool.setuptools.packages.find]
+include = ["cli*", "core*"]
