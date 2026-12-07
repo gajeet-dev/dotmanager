@@ -7,8 +7,8 @@ def setup() -> None:
     if not shell.command_exists("nwg-look"):
         print(
             "nwg-look is not installed. Add and install it first, e.g.:\n"
-            "  python3 main.py manage add nwg-look\n"
-            "  python3 main.py install essentials",
+            "  dotmanager manage add nwg-look\n"
+            "  dotmanager install core",
             file=sys.stderr,
         )
         sys.exit(1)

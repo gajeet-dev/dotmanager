@@ -10,11 +10,11 @@ from core import installer
 )
 @click.argument(
     "scope",
-    type=click.Choice(["all", "essentials"], case_sensitive=False),
+    type=click.Choice(["all", "core"], case_sensitive=False),
 )
 def install_cmd(scope: str) -> None:
-    """Install packages by scope ('all' or 'essentials')."""
-    if scope == "all":
+    """Install packages by scope ('all' or 'core')."""
+    if scope.lower() == "all":
         installer.install_all()
-    elif scope == "essentials":
-        installer.install_essentials()
+    elif scope.lower() == "core":
+        installer.install_core()

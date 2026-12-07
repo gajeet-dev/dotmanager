@@ -18,7 +18,7 @@ cd ~/Projects/dotmanager
 uv tool install -e .
 
 # 2. Packages (pacman + AUR + Flatpak, from packages.json)
-dotmanager install all                     # or `essentials` for a faster subset
+dotmanager install all                     # or `core` to skip optional packages
 
 # 3. Symlink every dotfiles/* package into $HOME
 dotmanager stow stow all
@@ -41,7 +41,7 @@ dotmanager setup fish                      # sets fish as default shell + applie
 
 ```sh
 dotmanager stow restow <pkg>               # re-link a package after editing dotfiles/<pkg>/
-dotmanager manage add <pkg>                # add a package to packages.json (name | name/aur | name/flatpak)
+dotmanager manage add [--optional] <pkg>   # add a package to packages.json (name | name/aur | name/flatpak)
 ```
 
 ## Layout

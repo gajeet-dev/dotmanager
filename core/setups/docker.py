@@ -8,8 +8,8 @@ def setup() -> None:
     if not shell.command_exists("docker"):
         print(
             "docker is not installed. Add it and install first, e.g.:\n"
-            "  python3 main.py manage add docker\n"
-            "  python3 main.py install essentials",
+            "  dotmanager manage add docker\n"
+            "  dotmanager install core",
             file=sys.stderr,
         )
         sys.exit(1)

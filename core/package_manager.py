@@ -19,15 +19,22 @@ def _parse_spec(spec: str) -> tuple[str, str]:
     return "official", spec
 
 
-def add_packages(specs: list[str]) -> None:
+def add_packages(specs: list[str], optional: bool = False) -> None:
     data = store.load()
     for spec in specs:
         list_key, name = _parse_spec(spec)
         if name in data[list_key]:
             print(f"'{name}' already in {list_key}, skipping")
-            continue
-        data[list_key].append(name)
-        print(f"Added '{name}' to {list_key}")
+        else:
+            data[list_key].append(name)
+            print(f"Added '{name}' to {list_key}")
+
+        if optional:
+            if name in data["optional"]:
+                print(f"'{name}' already in optional, skipping")
+            else:
+                data["optional"].append(name)
+                print(f"Marked '{name}' as optional")
     store.save(data)
 
 

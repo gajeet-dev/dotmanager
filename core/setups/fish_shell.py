@@ -29,8 +29,8 @@ def set_default_shell() -> str | None:
     if not fish_path:
         print(
             "fish is not installed. Add and install it first, e.g.:\n"
-            "  python3 main.py manage add fish\n"
-            "  python3 main.py install essentials"
+            "  dotmanager manage add fish\n"
+            "  dotmanager install core"
         )
         return None
 

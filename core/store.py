@@ -3,7 +3,7 @@ from pathlib import Path
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "packages.json"
 
-LIST_KEYS = ("official", "aur", "flatpak", "essential")
+LIST_KEYS = ("official", "aur", "flatpak", "optional")
 
 
 def load() -> dict:

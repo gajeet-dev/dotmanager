@@ -20,9 +20,14 @@ def manage_group() -> None:
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 @click.argument("packages", nargs=-1, required=True)
-def add(packages: tuple[str, ...]) -> None:
+@click.option(
+    "--optional",
+    is_flag=True,
+    help="Mark package(s) as optional (skipped by 'install core')",
+)
+def add(packages: tuple[str, ...], optional: bool) -> None:
     try:
-        package_manager.add_packages(list(packages))
+        package_manager.add_packages(list(packages), optional=optional)
     except ValueError as e:
         click.echo(f"Error: {e}", err=True)
         sys.exit(1)

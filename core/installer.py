@@ -1,16 +1,15 @@
 import sys
 
 from config import AUR_HELPER
-from core import shell
-from core import store
+from core import shell, store
 
 
-def _validate_essentials(data: dict) -> None:
+def _validate_optional(data: dict) -> None:
     all_known = set(data["official"]) | set(data["aur"]) | set(data["flatpak"])
-    unknown = set(data["essential"]) - all_known
+    unknown = set(data["optional"]) - all_known
     if unknown:
         print(
-            f"Warning: essential package(s) not found in OFFICIAL/AUR/FLATPAK: {', '.join(sorted(unknown))}",
+            f"Warning: optional package(s) not found in official/aur/flatpak: {', '.join(sorted(unknown))}",
             file=sys.stderr,
         )
 
@@ -52,10 +51,10 @@ def install_all() -> None:
     install_flatpak(data["flatpak"])
 
 
-def install_essentials() -> None:
+def install_core() -> None:
     data = store.load()
-    _validate_essentials(data)
-    essential_set = set(data["essential"])
-    install_official([p for p in data["official"] if p in essential_set])
-    install_aur([p for p in data["aur"] if p in essential_set])
-    install_flatpak([p for p in data["flatpak"] if p in essential_set])
+    _validate_optional(data)
+    optional_set = set(data["optional"])
+    install_official([p for p in data["official"] if p not in optional_set])
+    install_aur([p for p in data["aur"] if p not in optional_set])
+    install_flatpak([p for p in data["flatpak"] if p not in optional_set])
