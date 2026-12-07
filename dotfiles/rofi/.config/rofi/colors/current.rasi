@@ -1,6 +1,6 @@
 /* rofi color palette -- Gruvbox Dark. `mauve` (the accent used for the
    selected-item highlight) matches active_border_color in
-   dotfiles/kitty/.config/kitty/themes/gruvbox-dark.conf for cross-app
+   dotfiles/kitty/.config/kitty/current-theme.conf for cross-app
    consistency. Role names follow the Catppuccin naming convention the
    original template used; application_launcher.rasi and
    window_switcher.rasi only actually reference a subset of these

@@ -19,9 +19,8 @@ hl.env("HYPRCURSOR_SIZE", vars.CURSOR_SIZE)
 hl.env("HYPRCURSOR_THEME", vars.CURSOR_THEME)
 -- GTK_THEME is deliberately NOT exported: setting it hard-pins the theme for
 -- every process's whole lifetime (Hyprland only exports env vars once, at
--- startup, and can't update them live), which permanently shadows the
--- org.gnome.desktop.interface gsettings key GTK actually live-reloads from.
--- Theme switching goes through `dotmanager theme set` instead.
+-- startup, and can't update them live), shadowing the gsettings key configured
+-- via `nwg-look` (`dotmanager setup nwg_look`).
 hl.env("WAYLAND_DISPLAY", "wayland-1")
 
 -- NVIDIA Variables
@@ -51,5 +50,5 @@ hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 -- kdeglobals) correctly configured. hyprqt6engine has no Qt5 build, so
 -- this specific value leaves Qt5 apps without platform-theme
 -- integration -- an accepted tradeoff, since nothing Qt5 is in daily
--- use here. See core/theme_appliers/qt_theme.py.
+-- use here. See core/setups/qt_theme.py.
 hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")

@@ -1,36 +1,35 @@
-"""Applies a theme profile's colors to the Claude Code CLI -- yes, this tool.
-
-Claude Code supports custom themes: a JSON file in ~/.claude/themes/
-with `{"name", "base": "dark"|"light", "overrides": {token: color}}`,
-selected by setting `"theme": "custom:<slug>"` in ~/.claude/settings.json.
-Claude Code watches ~/.claude/themes and hot-reloads on change, per its
-own docs (https://code.claude.com/docs/en/terminal-config).
-
-~/.claude/settings.json isn't otherwise repo-managed (it may hold other
-user settings beyond theme), so this edits it in place like herdr's
-config.toml -- load the JSON, set just the "theme" key, write it back,
-rather than a blanket file replace.
-
-Token list and "mix" semantics follow the reference at
-https://gist.github.com/cameronsjo/34a6fb8ade2b44c8380e1a2adebbac2b
-(reconciled against Claude Code 2.1.251), covering the documented tokens
-plus the most visually load-bearing internal ones (shimmer pairs, diffs,
-subagent palette). Skips the purely decorative internal-only tokens
-(rainbow_*, clawd_*).
-
-Unlike qt_theme.py, this computes its output live on every switch rather
-than from a pre-built file -- it's cheap string/hex math, no external
-tool invocation, so there's no build-step to save.
-"""
+"""Install and activate the Gruvbox Dark custom theme for Claude Code CLI."""
 
 import json
 from pathlib import Path
 
-from core.theme_appliers._palette import mix as _mix
-
 THEMES_DIR = Path.home() / ".claude" / "themes"
 THEME_FILE = THEMES_DIR / "dotmanager.json"
 SETTINGS_FILE = Path.home() / ".claude" / "settings.json"
+
+PALETTE = {
+    "base": "dark",
+    "bg": "#282828",
+    "fg": "#ebdbb2",
+    "accent": "#d79921",
+    "muted": "#7c6f64",
+    "red": "#fb4934",
+    "green": "#b8bb26",
+    "yellow": "#fabd2f",
+    "blue": "#83a598",
+    "purple": "#d3869b",
+    "cyan": "#8ec07c",
+    "orange": "#fe8019",
+    "selection_bg": "#504945",
+}
+
+
+def _mix(hex_a: str, hex_b: str, fraction: float) -> str:
+    """hex_a blended `fraction` of the way toward hex_b."""
+    a = [int(hex_a[i : i + 2], 16) for i in (1, 3, 5)]
+    b = [int(hex_b[i : i + 2], 16) for i in (1, 3, 5)]
+    mixed = [round(x + (y - x) * fraction) for x, y in zip(a, b)]
+    return "#" + "".join(f"{v:02x}" for v in mixed)
 
 
 def _build_overrides(p: dict) -> dict:
@@ -91,20 +90,15 @@ def _build_overrides(p: dict) -> dict:
     }
 
 
-def apply(profile: dict) -> bool:
-    claude_theme = profile.get("claude_theme")
-    palette = profile.get("palette")
-    if not claude_theme or palette is None:
-        return False
-
-    print(f"[claude] claude_theme={claude_theme}")
+def setup() -> None:
+    print(f"Writing Gruvbox Dark theme to {THEME_FILE}...")
     THEMES_DIR.mkdir(parents=True, exist_ok=True)
     THEME_FILE.write_text(
         json.dumps(
             {
                 "name": "dotmanager",
-                "base": palette["base"],
-                "overrides": _build_overrides(palette),
+                "base": PALETTE["base"],
+                "overrides": _build_overrides(PALETTE),
             },
             indent=2,
         )
@@ -116,11 +110,10 @@ def apply(profile: dict) -> bool:
         try:
             settings = json.loads(SETTINGS_FILE.read_text())
         except json.JSONDecodeError:
-            print(f"[claude] {SETTINGS_FILE} has invalid JSON, leaving theme selection alone")
-            return True
+            print(f"{SETTINGS_FILE} has invalid JSON, leaving theme selection alone")
+            return
 
     if settings.get("theme") != "custom:dotmanager":
         settings["theme"] = "custom:dotmanager"
         SETTINGS_FILE.write_text(json.dumps(settings, indent=2) + "\n")
-
-    return True
+    print("Done.")

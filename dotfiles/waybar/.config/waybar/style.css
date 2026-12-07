@@ -1,5 +1,4 @@
-/* Swapped by `dotmanager theme set` -- see
-   core/theme_appliers/waybar_theme.py and colors/current.css. */
+/* Gruvbox Dark color palette */
 @import "./colors/current.css";
 
 * {

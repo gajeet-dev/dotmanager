@@ -1,14 +1,15 @@
 import click
 
+from core.setups import claude_theme as claude_theme_setup
 from core.setups import cursor_theme as cursor_theme_setup
 from core.setups import docker as docker_setup
 from core.setups import fish_shell as fish_setup
 from core.setups import fstab as fstab_setup
 from core.setups import gtk_theme as gtk_theme_setup
+from core.setups import icon_theme as icon_theme_setup
 from core.setups import nwg_look as nwg_look_setup
-from core.setups import papirus_folders as papirus_folders_setup
+from core.setups import qt_theme as qt_theme_setup
 from core.setups.sddm import sddm as sddm_setup
-from core.setups import yazi_theme as yazi_theme_setup
 
 
 @click.group(
@@ -63,7 +64,7 @@ def nwg_look_alias() -> None:
 
 @setup_group.command(
     name="gtk_theme",
-    help="Install all bundled GTK themes (themes/*/gtk/*.zip) system-wide (no AUR rebuild)",
+    help="Install bundled Gruvbox-Dark GTK theme (assets/gtk-themes/Gruvbox-Dark.zip) system-wide",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def gtk_theme() -> None:
@@ -90,31 +91,45 @@ def cursor_theme_alias() -> None:
 
 
 @setup_group.command(
-    name="papirus_folders",
-    help="Install the papirus-folders CLI + colored folder icons (no AUR rebuild)",
+    name="icon_theme",
+    help="Install orange folder icon symlinks into Papirus-Dark and refresh icon cache",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
-def papirus_folders() -> None:
-    papirus_folders_setup.setup()
+def icon_theme() -> None:
+    icon_theme_setup.setup()
 
 
-@setup_group.command(name="papirus-folders", hidden=True)
-def papirus_folders_alias() -> None:
-    papirus_folders_setup.setup()
+@setup_group.command(name="icon-theme", hidden=True)
+def icon_theme_alias() -> None:
+    icon_theme_setup.setup()
 
 
 @setup_group.command(
-    name="yazi_theme",
-    help="Install all bundled yazi flavors (assets/yazi-flavors/*.yazi) to ~/.config/yazi/flavors/",
+    name="qt_theme",
+    help="Configure kdeglobals icon theme and hyprqt6engine for Gruvbox Dark",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
-def yazi_theme() -> None:
-    yazi_theme_setup.setup()
+def qt_theme() -> None:
+    qt_theme_setup.setup()
 
 
-@setup_group.command(name="yazi-theme", hidden=True)
-def yazi_theme_alias() -> None:
-    yazi_theme_setup.setup()
+@setup_group.command(name="qt-theme", hidden=True)
+def qt_theme_alias() -> None:
+    qt_theme_setup.setup()
+
+
+@setup_group.command(
+    name="claude_theme",
+    help="Install and activate Gruvbox Dark custom theme for Claude Code CLI",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def claude_theme() -> None:
+    claude_theme_setup.setup()
+
+
+@setup_group.command(name="claude-theme", hidden=True)
+def claude_theme_alias() -> None:
+    claude_theme_setup.setup()
 
 
 @setup_group.group(

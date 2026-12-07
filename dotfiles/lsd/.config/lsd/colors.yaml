@@ -1,5 +1,5 @@
 # lsd color theme -- Gruvbox Dark. RGB triples match the palette used in
-# dotfiles/kitty/.config/kitty/themes/gruvbox-dark.conf. Note: lsd hardcodes
+# dotfiles/kitty/.config/kitty/current-theme.conf. Note: lsd hardcodes
 # its directory/file/symlink/device colors (the `file-type` section is not
 # user-configurable), so those aren't set here.
 user: [250, 189, 47]     # bright yellow

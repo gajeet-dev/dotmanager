@@ -1,7 +1,7 @@
 /* swaync theme -- Gruvbox Dark. Imports the packaged stylesheet for all
    component layout rules, then overrides just the color variables it
    defines. RGB values match the palette used across the rest of this
-   theme (see dotfiles/kitty/.config/kitty/themes/gruvbox-dark.conf). */
+   theme (see dotfiles/kitty/.config/kitty/current-theme.conf). */
 @import url("file:///etc/xdg/swaync/style.css");
 
 :root {

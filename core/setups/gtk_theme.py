@@ -3,30 +3,29 @@ from pathlib import Path
 
 from core import shell
 
-# Bundled instead of pulled from AUR: these themes don't get updates upstream,
-# so there's nothing to gain from rebuilding them every time vs. just
-# unzipping copies we already have. Picks up any zip under themes/<name>/gtk/.
-THEMES_DIR = Path(__file__).resolve().parent.parent.parent / "themes"
-
-# System-level, matching where the AUR packages used to install these.
+# Bundled instead of pulled from AUR: Gruvbox-Dark doesn't get updates upstream,
+# so unzipping the bundled archive is fast and reproducible.
+ARCHIVE = (
+    Path(__file__).resolve().parent.parent.parent
+    / "assets"
+    / "gtk-themes"
+    / "Gruvbox-Dark.zip"
+)
 TARGET_DIR = Path("/usr/share/themes")
 
 
 def setup() -> None:
-    zips = sorted(THEMES_DIR.glob("*/gtk/*.zip"))
-    if not zips:
-        print(f"No theme archives found under '{THEMES_DIR}/*/gtk/'.")
+    if not ARCHIVE.exists():
+        print(f"GTK theme archive not found at '{ARCHIVE}'.")
         return
 
+    with zipfile.ZipFile(ARCHIVE) as zf:
+        variants = sorted({name.split("/")[0] for name in zf.namelist()})
+
     shell.run(["sudo", "mkdir", "-p", str(TARGET_DIR)])
+    print(f"Extracting '{ARCHIVE.name}' to '{TARGET_DIR}' (sudo)...")
+    shell.run(["sudo", "unzip", "-o", "-q", str(ARCHIVE), "-d", str(TARGET_DIR)])
 
-    for theme_zip in zips:
-        with zipfile.ZipFile(theme_zip) as zf:
-            variants = sorted({name.split("/")[0] for name in zf.namelist()})
-
-        print(f"Extracting '{theme_zip.name}' to '{TARGET_DIR}' (sudo)...")
-        shell.run(["sudo", "unzip", "-o", "-q", str(theme_zip), "-d", str(TARGET_DIR)])
-
-        print(f"  installed {len(variants)} variant(s):")
-        for v in variants:
-            print(f"    {v}")
+    print(f"Installed {len(variants)} variant(s):")
+    for v in variants:
+        print(f"  {v}")
