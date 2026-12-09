@@ -38,8 +38,7 @@ local BAR_TOP_GAP = 48
 local function apply_waybar_gap()
 	hl.config({
 		general = {
-			gaps_out = waybar_visible
-				and { top = BAR_TOP_GAP, right = BASE_GAP, bottom = BASE_GAP, left = BASE_GAP }
+			gaps_out = waybar_visible and { top = BAR_TOP_GAP, right = BASE_GAP, bottom = BASE_GAP, left = BASE_GAP }
 				or BASE_GAP,
 		},
 	})
@@ -60,4 +59,3 @@ function M.reload_waybar()
 end
 
 return M
-
