@@ -4,8 +4,9 @@
 
 hl.config({
 	general = {
-		gaps_in = 5,
-		gaps_out = 7,
+		gaps_in = 3,
+		-- Reserve top gap for Waybar without an exclusive zone so overlay launchers (rofi) cover the bar
+		gaps_out = { top = 48, right = 5, bottom = 5, left = 5 },
 
 		border_size = 2,
 		col = {

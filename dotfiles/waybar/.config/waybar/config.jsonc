@@ -2,8 +2,8 @@
   // Include extra modules/config
   "include": ["~/.config/waybar/modules.jsonc"],
 
-  // Display the bar above all windows (including fullscreen)
-  "layer": "overlay",
+  // Display the bar above windows, below overlay surfaces like rofi
+  "layer": "top",
 
   // Show bar on all outputs (monitors)
   "output": ["*"],
@@ -26,17 +26,14 @@
   // Add class for CSS theming
   "name": "mainbar",
 
-  // Display mode (dock = normal usable bar)
-  "mode": "dock",
-
-  // Bar hidden at startup (auto-hides unless pinned)
+  // Bar visible at startup
   "start_hidden": false,
 
   // When using modifier key reset, choose press (safer)
   "modifier-reset": "press",
 
-  // Do not reserve screen space so showing the bar overlays windows instead of pushing them down
-  "exclusive": true,
+  // Do not reserve screen space so overlay bars/launchers (like rofi) can render at y=0 over the bar
+  "exclusive": false,
 
   // Center block always fixed in the middle
   "fixed-center": true,

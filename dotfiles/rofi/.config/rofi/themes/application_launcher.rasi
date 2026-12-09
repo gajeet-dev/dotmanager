@@ -16,11 +16,11 @@
     grey:                                      var(overlay0);
     urgent:                                    var(red);
 
-    window-height:                             40;
-    window-width:                              99.35%;
+    window-height:                             36px;
+    window-width:                              calc( 100% - 10px );
 
     icon-size: 2.5ch;
-    border-radius: 10px;
+    border-radius: 12px;
 
     /* Rofi States (leave the states alone, these are expected by rofi change them using custom variables)*/
     normal-background:              var(background-unselected);
@@ -126,6 +126,7 @@ element-text {
     cursor:           inherit;
     highlight:        inherit;
     text-color:       inherit;
+    vertical-align:   0.5;
 }
 /* Defines the style for the icon portion of a list element. */
 element-icon {
@@ -133,6 +134,7 @@ element-icon {
     size:             var(icon-size);
     cursor:           inherit;
     text-color:       inherit;
+    vertical-align:   0.5;
 }
 
 
@@ -141,14 +143,14 @@ element-icon {
 /* The main application window. */
 window {
     background-color: var(background-color);
-    border:           1px;
-    border-color:     var(pink);
+    border:           0px;
     border-radius:    var(border-radius);
     height:           var(window-height);
     width:            var(window-width);
     location:         north;
     anchor:           north;
-    padding:          3 0 3 10;
+    y-offset:         5px;
+    padding:          3px 10px;
 }
 
 /* The primary container inside the window that holds other elements. */
@@ -202,7 +204,8 @@ button selected {
 }
 /* Generic textbox styling. */
 textbox {
-    text-color: var(normal-foreground);
+    text-color:     var(normal-foreground);
+    vertical-align: 0.5;
 }
 
 /* -- Input Bar -- */
@@ -218,9 +221,10 @@ inputbar {
 
 /* The prompt text that appears before the entry field (e.g., "Run:"). */
 prompt {
-    spacing:    0;
-    text-color: var(normal-foreground);
-    margin: 0 2px 0 0;
+    spacing:        0;
+    text-color:     var(normal-foreground);
+    vertical-align: 0.5;
+    margin:         0 2px 0 0;
 }
 
 /* The actual text entry field where the user types. */
@@ -232,5 +236,6 @@ prompt {
     placeholder:       "Type to filter";
     width:              10%;
     border:             0;
-    padding:            2px;
+    padding:            0px 2px;
+    vertical-align:    0.5;
 }

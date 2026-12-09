@@ -31,5 +31,33 @@ function M.scratchpad_cmd(opts)
 	)
 end
 
+local waybar_visible = true
+local BASE_GAP = 5
+local BAR_TOP_GAP = 48
+
+local function apply_waybar_gap()
+	hl.config({
+		general = {
+			gaps_out = waybar_visible
+				and { top = BAR_TOP_GAP, right = BASE_GAP, bottom = BASE_GAP, left = BASE_GAP }
+				or BASE_GAP,
+		},
+	})
+end
+
+---Toggle Waybar visibility and adjust top gaps_out so tiled windows stay below the bar when visible.
+function M.toggle_waybar()
+	waybar_visible = not waybar_visible
+	hl.exec_cmd("killall -SIGUSR1 waybar")
+	apply_waybar_gap()
+end
+
+---Reload Waybar and restore the top gap for the visible bar.
+function M.reload_waybar()
+	waybar_visible = true
+	hl.exec_cmd(vars.RELOAD_WAYBAR)
+	apply_waybar_gap()
+end
+
 return M
 
