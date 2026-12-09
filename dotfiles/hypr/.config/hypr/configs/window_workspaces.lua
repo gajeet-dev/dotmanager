@@ -258,28 +258,7 @@ hl.layer_rule({
 	match = {
 		namespace = ".*",
 	},
-	xray = true,
 	no_anim = true,
-})
-
-hl.layer_rule({
-	-- config.jsonc sets "name"/"id" to "mainbar", so that's the actual
-	-- Wayland layer-shell namespace waybar registers under (verified via
-	-- `hyprctl layers -j`) -- "waybar" here never matched anything, so
-	-- blur was never actually being applied to the bar.
-	match = {
-		namespace = "mainbar",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "rofi",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
 })
 
 hl.layer_rule({
@@ -330,43 +309,3 @@ hl.layer_rule({
 	},
 	no_anim = true,
 })
-
-hl.layer_rule({
-	match = {
-		namespace = "gtk-layer-shell",
-	},
-	blur = true,
-	ignore_alpha = 0,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "launcher",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "logout_dialog", -- wlogout
-	},
-	blur = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "swaync-control-center",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "swaync-notification-window",
-	},
-	blur = true,
-	ignore_alpha = 0.5,
-})
-

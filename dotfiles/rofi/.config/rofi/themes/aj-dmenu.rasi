@@ -7,13 +7,13 @@
 
 * {
     background-color:           rgba ( 0, 0, 0, 0 % );
-    background:                 rgba ( 0, 0, 0, 90 % );
+    background:                 rgba ( 0, 0, 0, 100 % );
     border-color:               #268bd2;
     text-color:                 #D3FD92;
     height:                     30px;
     font:                       "Comic Sans MS Bold 11";
     prompt-font:                "Comic Sans MS Bold 11";
-    prompt-background:          rgba ( 0, 0, 0, 90 % );
+    prompt-background:          rgba ( 0, 0, 0, 100 % );
     prompt-foreground:          #D3FD92;
     prompt-padding:             2px;
     selected-normal-background: #d33682;

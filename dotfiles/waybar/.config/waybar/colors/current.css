@@ -12,9 +12,9 @@
 * palette. High-alpha to minimize see-through.
 */
 
-@define-color mainbar-bg-1 rgba(40, 40, 40, 0.83);
-@define-color mainbar-bg-2 rgba(34, 36, 37, 0.85);
-@define-color mainbar-bg-3 rgba(29, 32, 33, 0.80);
+@define-color mainbar-bg-1 rgba(40, 40, 40, 1.0);
+@define-color mainbar-bg-2 rgba(34, 36, 37, 1.0);
+@define-color mainbar-bg-3 rgba(29, 32, 33, 1.0);
 
 @define-color base #282828;
 @define-color mantle #1d2021;
