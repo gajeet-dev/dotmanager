@@ -198,6 +198,21 @@
   color: @pink;
 }
 
+#privacy {
+  padding: 0;
+  margin: 0 0 0 4px;
+}
+
+#privacy-item {
+  padding: 3px 6px;
+  border-radius: 10px;
+}
+
+#privacy-item.audio-in {
+  color: @base;
+  background-color: @peach;
+}
+
 #window {
   color: @mauve;
 }

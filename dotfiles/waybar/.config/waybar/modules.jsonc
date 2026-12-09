@@ -36,6 +36,7 @@
       "pulseaudio",
       "custom/separator#blank",
       "pulseaudio#microphone",
+      "privacy",
       "custom/separator#blank"
     ]
   },
@@ -215,6 +216,20 @@
     "on-scroll-down": "$HOME/.scripts/Volume.sh --mic-dec",
     "tooltip-format": "{source_desc} | {source_volume}%",
     "scroll-step": 5
+  },
+
+  "privacy": {
+    "icon-spacing": 4,
+    "icon-size": 14,
+    "transition-duration": 250,
+    "ignore-monitor": true,
+    "modules": [
+      {
+        "type": "audio-in",
+        "tooltip": true,
+        "tooltip-icon-size": 20
+      }
+    ]
   },
 
   "tray": {
