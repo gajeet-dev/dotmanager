@@ -29,7 +29,7 @@ hl.bind(SUPER .. "+N", hl.dsp.exec_cmd(vars.TOGGLE_NOTIFICATION_CENTER))
 hl.bind(SUPER_ALT .. "+B", hl.dsp.exec_cmd(vars.SET_RANDOM_WALLPAPER))
 
 -- Window actions
-hl.bind(SUPER .. "+F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(SUPER .. "+F", utils.toggle_maximize)
 hl.bind(SUPER .. "+C", hl.dsp.window.close())
 hl.bind(SUPER_SHIFT .. "+C", hl.dsp.window.kill())
 hl.bind(SUPER .. "+G", hl.dsp.group.toggle())

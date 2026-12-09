@@ -58,4 +58,27 @@ function M.reload_waybar()
 	apply_waybar_gap()
 end
 
+---Toggle maximized state only when the active workspace has multiple windows (or to exit existing fullscreen).
+function M.toggle_maximize()
+	local win = hl.get_active_window()
+	if not win then
+		return
+	end
+
+	local is_fullscreen = win.fullscreen ~= nil and win.fullscreen ~= 0
+	if is_fullscreen then
+		hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+		return
+	end
+
+	local ws = win.workspace
+	if not ws then
+		return
+	end
+
+	if #hl.get_workspace_windows(ws) > 1 then
+		hl.dispatch(hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+	end
+end
+
 return M

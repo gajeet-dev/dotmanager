@@ -134,7 +134,7 @@
   border: 1px dashed @lavender;
 }
 
-#waybar.fullscreen #workspaces > button.active {
+#waybar.fullscreen:not(.solo) #workspaces > button.active {
   color: @base;
   background-color: @yellow;
   border: none;
