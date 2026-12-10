@@ -1,6 +1,6 @@
 [%General]
 author=elkrien based on Arc Dark style
-comment=Catppuccin-Macchiato-Mauve
+comment=Gruvbox-Dark
 combo_focus_rect=true
 spread_menuitems=true
 left_tabs=true

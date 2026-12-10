@@ -32,7 +32,7 @@ dotmanager setup gtk_theme                 # installs Gruvbox-Dark GTK theme to 
 dotmanager setup cursor_theme              # installs Bibata-Rainbow-Modern cursor theme
 dotmanager setup icon_theme                # installs orange folder symlinks into Papirus-Dark
 dotmanager setup nwg_look                  # applies GTK/icon/cursor gsettings + exports configs
-dotmanager setup qt_theme                  # configures kdeglobals + hyprqt6engine for Gruvbox Dark
+dotmanager setup qt_theme                  # configures kdeglobals color scheme + icons for Gruvbox Dark
 dotmanager setup claude_theme              # installs Gruvbox Dark theme for Claude Code CLI
 dotmanager setup fish                      # sets fish as default shell + applies Gruvbox Dark
 ```

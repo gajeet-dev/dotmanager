@@ -106,7 +106,7 @@ def icon_theme_alias() -> None:
 
 @setup_group.command(
     name="qt_theme",
-    help="Configure kdeglobals icon theme and hyprqt6engine for Gruvbox Dark",
+    help="Configure kdeglobals color scheme and icon theme for Gruvbox Dark",
     context_settings={"help_option_names": ["-h", "--help"]},
 )
 def qt_theme() -> None:

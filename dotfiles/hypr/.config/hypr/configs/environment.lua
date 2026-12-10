@@ -41,14 +41,9 @@ hl.env("XDG_SESSION_DESKTOP", "sway")
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
--- Qt5 and Qt6 apps each need a *different* value here -- there's no
--- single one that covers both. Qt6 apps get "hyprqt6engine": qt6ct
--- can't apply KIconEngine's ColorScheme-Text substitution (confirmed by
--- reading hyprqt6engine's own source -- qt6ct doesn't link KIconThemes
--- at all), so KDE apps' symbolic action icons (zoom-in, zoom-out, ...)
--- stayed unthemed under qt6ct even with everything else (Kvantum,
--- kdeglobals) correctly configured. hyprqt6engine has no Qt5 build, so
--- this specific value leaves Qt5 apps without platform-theme
--- integration -- an accepted tradeoff, since nothing Qt5 is in daily
--- use here. See core/setups/qt_theme.py.
-hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
+-- Use qt6ct (official extra repo, rebuilt alongside qt6-base) instead of
+-- hyprqt6engine (AUR, breaks across Qt minor bumps). Both libqt6ct.so and
+-- libqt5ct.so register the "qt6ct" key, so this covers both Qt6 and Qt5 apps.
+-- KDE Frameworks' KColorScheme/KIconThemes colors are written into kdeglobals
+-- by `dotmanager setup qt_theme`.
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
