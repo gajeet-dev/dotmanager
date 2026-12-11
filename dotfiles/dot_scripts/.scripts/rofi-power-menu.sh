@@ -7,7 +7,7 @@
 
 # Current Theme
 dir="$HOME/.config/rofi/themes/"
-theme='application_launcher'
+theme='power_menu'
 
 # Options
 shutdown='Shutdown'

@@ -13,7 +13,6 @@ M.BROWSER = "zen-browser"
 M.SCRATCHPAD_BROWSER = "chromium"
 M.CALCULATOR = "gnome-calculator"
 
-M.REFRESH_MIRRORS = M.SCRIPTS_DIR .. "/refresh_mirrors.sh"
 M.RELOAD_WAYBAR = M.SCRIPTS_DIR .. "/reload_waybar.sh"
 M.VOLUME = M.SCRIPTS_DIR .. "/Volume.sh"
 M.BRIGHTNESS = M.SCRIPTS_DIR .. "/Brightness.sh"

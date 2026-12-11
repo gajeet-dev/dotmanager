@@ -17,7 +17,7 @@ hl.window_rule({
 	suppress_event = "maximize",
 })
 
--- Floating
+-- Floating dialogs
 hl.window_rule({
 	match = {
 		title = "^(Open File)(.*)$",
@@ -101,20 +101,6 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = "^(blueberry\\.py)$",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
-		class = "^(guifetch)$", -- FlafyDev/guifetch
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
 		class = "^(pavucontrol)$",
 	},
 	float = true,
@@ -134,15 +120,6 @@ hl.window_rule({
 hl.window_rule({
 	match = {
 		class = "^(nm-connection-editor)$",
-	},
-	float = true,
-	center = true,
-	size = { "(monitor_w*0.45)", "(monitor_h*0.45)" },
-})
-
-hl.window_rule({
-	match = {
-		class = "^(com.nextcloud.desktopclient.nextcloud)$",
 	},
 	float = true,
 	center = true,
@@ -174,21 +151,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = {
-		class = ".*bluedevilwizard",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
 		title = ".*Welcome.*",
-	},
-	float = true,
-})
-
-hl.window_rule({
-	match = {
-		title = "^(illogical-impulse Settings)$",
 	},
 	float = true,
 })
@@ -227,14 +190,6 @@ hl.window_rule({
 	pin = true,
 })
 
--- --- Tearing ---
-hl.window_rule({
-	match = {
-		class = "^(steam_app).*",
-	},
-	immediate = true,
-})
-
 -- No shadow for tiled windows (matches windows that are not floating).
 hl.window_rule({
 	match = {
@@ -243,69 +198,11 @@ hl.window_rule({
 	no_shadow = true,
 })
 
-hl.window_rule({
-	match = {
-		class = "^PacketTracer$",
-		-- match windows whose title is not the main Cisco Packet Tracer window
-		title = "negative:^Cisco Packet Tracer",
-	},
-	float = true,
-})
-
 -- ######## Layer rules ########
 
 hl.layer_rule({
 	match = {
 		namespace = ".*",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "walker",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "selection",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "overview",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "anyrun",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "indicator.*",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "osk",
-	},
-	no_anim = true,
-})
-
-hl.layer_rule({
-	match = {
-		namespace = "hyprpicker",
 	},
 	no_anim = true,
 })

@@ -1,0 +1,8 @@
+@import "~/.config/rofi/themes/application_launcher.rasi"
+
+/* Power menu has no icons in -dmenu mode, so elements are ~27px tall inside
+   the 30px inner bar height. Offset listview down by 2px so the pills sit
+   vertically centered (5px top / 5px bottom) along the bar's midline. */
+listview {
+    margin: 2px 0px 0px 30px;
+}
