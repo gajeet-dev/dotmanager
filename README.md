@@ -35,6 +35,7 @@ dotmanager setup nwg_look                  # applies GTK/icon/cursor gsettings +
 dotmanager setup qt_theme                  # configures kdeglobals color scheme + icons for Gruvbox Dark
 dotmanager setup claude_theme              # installs Gruvbox Dark theme for Claude Code CLI
 dotmanager setup fish                      # sets fish as default shell + applies Gruvbox Dark
+dotmanager setup herdr                     # installs Herdr plugins (vim-herdr-navigation)
 ```
 
 ## Everyday use
@@ -53,6 +54,6 @@ dotmanager manage add [--optional] <pkg>   # add a package to packages.json (nam
 - `core/setups/` -- one-time setup routines (`main.py setup <name>`) for
   system-level assets (`gtk_theme`, `cursor_theme`, `icon_theme`, `sddm`,
   `docker`, `fstab`) and in-place user configs (`nwg_look`, `qt_theme`,
-  `claude_theme`, `fish`).
+  `claude_theme`, `fish`, `herdr`).
 - `assets/` -- bundled archives used by `core/setups/` (`gtk-themes/`,
   `icon-themes/`, `cursor-themes/`).

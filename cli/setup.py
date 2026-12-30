@@ -6,6 +6,7 @@ from core.setups import docker as docker_setup
 from core.setups import fish_shell as fish_setup
 from core.setups import fstab as fstab_setup
 from core.setups import gtk_theme as gtk_theme_setup
+from core.setups import herdr as herdr_setup
 from core.setups import icon_theme as icon_theme_setup
 from core.setups import nwg_look as nwg_look_setup
 from core.setups import qt_theme as qt_theme_setup
@@ -130,6 +131,15 @@ def claude_theme() -> None:
 @setup_group.command(name="claude-theme", hidden=True)
 def claude_theme_alias() -> None:
     claude_theme_setup.setup()
+
+
+@setup_group.command(
+    name="herdr",
+    help="Install Herdr plugins (vim-herdr-navigation)",
+    context_settings={"help_option_names": ["-h", "--help"]},
+)
+def herdr() -> None:
+    herdr_setup.setup()
 
 
 @setup_group.group(
