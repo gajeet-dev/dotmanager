@@ -37,7 +37,7 @@ run_cmd() {
 	elif [[ $1 == '--suspend' ]]; then
 		systemctl suspend
 	elif [[ $1 == '--logout' ]]; then
-		if [[ "$DESKTOP_SESSION" == 'hyprland' ]]; then
+		if [[ "$DESKTOP_SESSION" == 'hyprland-uwsm' || "$DESKTOP_SESSION" == 'hyprland' ]]; then
 			command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'
 		elif [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
 			openbox --exit

@@ -51,6 +51,9 @@ dotmanager manage add [--optional] <pkg>   # add a package to packages.json (nam
   structure under each (e.g. `dotfiles/kitty/.config/kitty/...`). All app
   color configs (kitty, waybar, rofi, swaync, lsd, yazi, kvantum, nvim,
   herdr, fish, ghostty, hypr) live statically inside their own stow package.
+- `dotfiles/dot_local/.local/share/fonts/` -- manually installed fonts (stowed
+  into `~/.local/share/fonts/`; run `fc-cache -fv` after adding or stowing
+  fonts).
 - `core/setups/` -- one-time setup routines (`main.py setup <name>`) for
   system-level assets (`gtk_theme`, `cursor_theme`, `icon_theme`, `sddm`,
   `docker`, `fstab`) and in-place user configs (`nwg_look`, `qt_theme`,

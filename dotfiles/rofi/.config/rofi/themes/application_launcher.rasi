@@ -19,7 +19,7 @@
     window-height:                             36px;
     window-width:                              calc( 100% - 10px );
 
-    icon-size: 2.5ch;
+    icon-size: 24px;
     border-radius: 12px;
 
     /* Rofi States (leave the states alone, these are expected by rofi change them using custom variables)*/
@@ -175,7 +175,7 @@ listview {
     layout: horizontal;
     lines: 100;
     spacing: 7px;
-    margin:      0 0 0 30px;
+    margin:      1px 0 0 30px;
 
     /* Enables or disables the scrollbar. */
     scrollbar:    false;
