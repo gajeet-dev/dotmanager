@@ -1,9 +1,11 @@
+from pathlib import Path
+
 # AUR helper binary to use for AUR package installs.
 # Change to "paru" if that's what you use.
 AUR_HELPER = "yay"
 
 # Where your stow packages live (your dotfiles repo).
-STOW_DIR = "~/Projects/dotmanager/dotfiles"
+STOW_DIR = str(Path(__file__).resolve().parent / "dotfiles")
 
 # Where stow symlinks get placed. Normally your home dir.
 TARGET_DIR = "~"
